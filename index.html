@@ -139,15 +139,19 @@ dialog::backdrop{background:rgba(15,10,12,.72);backdrop-filter:blur(4px)}
 .canvas{flex:1;display:grid;place-items:center;padding:0 6% 6%}
 .canvas img{max-height:62vh;box-shadow:0 22px 50px -16px rgba(0,0,0,.5)}
 /* Raumansicht */
-.room{flex:1;position:relative;overflow:hidden;background:linear-gradient(light-dark(#e9e3da,#2b2629),light-dark(#ddd5ca,#231f22));min-height:380px}
-.room .floor{position:absolute;left:0;right:0;bottom:0;height:13%;background:light-dark(#b89a7a,#4a3a2f)}
-.room .sofa{position:absolute;left:50%;transform:translateX(-50%);bottom:13%}
-.room .sofa i{position:absolute;display:block;background:light-dark(#4b5a63,#5f6e77);border-radius:10px}
-.room .print{position:absolute;left:50%;transform:translateX(-50%);box-shadow:0 14px 26px -10px rgba(0,0,0,.55);transition:width .5s cubic-bezier(.2,.7,.2,1),height .5s cubic-bezier(.2,.7,.2,1),bottom .5s,border .4s,padding .4s,background .4s}
+.view:has(#room:not([hidden])){min-height:460px}
+.room{position:absolute;inset:0;overflow:hidden;background:#d9d0c3}
+.room.abend{background:#4a3c34}
+.room .bg{position:absolute;left:50%;bottom:0;max-width:none;transform:translateX(-50%)}
+.room .print{position:absolute;left:50%;transform:translateX(-50%);box-shadow:1px 1px 2px rgba(50,35,20,.35),7px 10px 20px -3px rgba(50,35,20,.38);transition:width .5s cubic-bezier(.2,.7,.2,1),height .5s cubic-bezier(.2,.7,.2,1),bottom .5s,border .4s,padding .4s,background .4s}
 .room .print img{width:100%;height:100%;object-fit:contain}
+.room .print::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(100deg,rgba(255,250,240,.07),rgba(60,45,30,.07))}
+.room .print.rahmen::after{box-shadow:inset 2px 3px 6px rgba(0,0,0,.35)}
+.room.abend .print{filter:brightness(.86) sepia(.08);box-shadow:-1px 1px 2px rgba(0,0,0,.45),-9px 9px 22px -3px rgba(0,0,0,.55)}
+.licht{position:absolute;left:12px;bottom:12px;min-height:44px;padding:0 16px;border-radius:999px;border:0;background:var(--card);color:var(--ink);font-size:14px;font-weight:600;cursor:pointer}
 .ds{flex-basis:100%;border:0;padding:0;font-size:14px}.ds summary{font:inherit;font-size:14px;cursor:pointer;padding:6px 0}.ds p{max-width:75ch;margin:6px 0 10px}
 @media(min-width:1000px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
-.room .lbl{position:absolute;right:12px;bottom:calc(13% + 8px);font-size:13px;background:var(--card);padding:4px 10px;border-radius:999px}
+.room .lbl{position:absolute;right:12px;bottom:20px;font-size:13px;background:var(--card);padding:4px 10px;border-radius:999px}
 .cfg{padding:clamp(22px,3vw,36px);overflow:auto;max-height:calc(100dvh - 24px);display:flex;flex-direction:column;gap:20px}
 .cfg h2{font-size:clamp(28px,3.4vw,40px);padding-right:44px}
 .cfg p{margin:0}
@@ -160,7 +164,7 @@ dialog::backdrop{background:rgba(15,10,12,.72);backdrop-filter:blur(4px)}
 .buy{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:18px;margin-top:auto}
 .price{font-family:var(--f1);font-size:36px;font-weight:800}
 .price small{display:block;font-family:var(--f2);font-size:13px;font-weight:400;color:var(--mut)}
-@media(max-width:860px){.pd{grid-template-columns:1fr}.cfg{max-height:none}dialog{overflow:auto}.canvas img{max-height:46vh}.view{min-height:340px}}
+@media(max-width:860px){.pd{grid-template-columns:1fr}.cfg{max-height:none}dialog{overflow:auto}.canvas img{max-height:46vh}.view{min-height:340px}.view:has(#room:not([hidden])){min-height:0;aspect-ratio:1/1.04}}
 
 /* Warenkorb */
 #cart{margin:0 0 0 auto;height:100dvh;max-height:100dvh;max-width:min(460px,100vw);border-radius:0}
@@ -501,37 +505,42 @@ function setRoom(on){
   $("#canvas").hidden = on; $("#room").hidden = !on;
   if(on) drawRoom();
 }
-/* Raumansicht: Wand = 330 × 260 cm, Sofa 210 × 85 cm */
+/* Raumansicht: selbst berechnetes 3D-Bild (Quelle: raum-quelle/), kein echtes Foto.
+   Das Bild zeigt an der Wand 460 × 332 cm, die unteren 42 cm liegen vor der Wand (Boden).
+   Alles an der Wand ist maßstabsgetreu, das Sofa ist 210 cm breit und steht davor. */
+const RAUM = {b:460, h:332, boden:42};
+let abend = null; // null = wie die Ansicht der Seite (hell/dunkel)
+const dunkel = () => { const t = document.documentElement.dataset.theme; return t ? t === "dark" : matchMedia("(prefers-color-scheme: dark)").matches; };
 const room = $("#room");
 function drawRoom(){
   const W = room.clientWidth, H = room.clientHeight;
   if(!W) return;
-  const k = Math.min(W/330, H*0.87/260), sx = cm => cm*k;
+  const k = Math.max(W/RAUM.b, H/RAUM.h), sx = cm => cm*k; // Raum füllt die Fläche, unten angelegt
   const w = WORKS[cur.i], [a,b] = sizes(w)[cur.size];
   const f = FRAMES.find(x=>x.id===cur.frame);
   const fr = f.c ? 3 : 0, pp = RAND[cur.size]; // Rahmen liegt außen, der weiße Rand gehört zum Blatt
   const pw = a + 2*fr, ph = b + 2*fr;
-  const floor = H*0.13, sofaH = 85;
-  const bottom = floor + sx(sofaH) + sx(22);
+  const nacht = abend ?? dunkel();
+  // Bildmitte 158 cm über dem Boden, mindestens 14 cm Luft über der Sofalehne (90 cm)
+  const unten = Math.max(158 - ph/2, 104) + RAUM.boden;
   if(room.dataset.w !== w.id){
-  room.dataset.w = w.id;
-  room.innerHTML = `
-    <div class="floor"></div>
-    <div class="print"><img src="${img(w)}" alt=""></div>
-    <div class="sofa">
-      <i style="left:0;right:0;top:0;height:55%"></i>
-      <i style="left:-3%;width:12%;top:30%;bottom:8%"></i>
-      <i style="right:-3%;width:12%;top:30%;bottom:8%"></i>
-      <i style="left:6%;right:6%;top:45%;bottom:8%;filter:brightness(1.12)"></i>
-      <i style="left:9%;width:3%;bottom:-6%;height:10%;border-radius:2px;background:#2a2a2a"></i>
-      <i style="right:9%;width:3%;bottom:-6%;height:10%;border-radius:2px;background:#2a2a2a"></i>
-    </div>
-    <span class="lbl"></span>`;
+    room.dataset.w = w.id;
+    room.innerHTML = `
+      <img class="bg" alt="">
+      <div class="print"><img src="${img(w)}" alt=""></div>
+      <button class="licht" type="button"></button>
+      <span class="lbl"></span>`;
+    room.querySelector(".licht").onclick = () => { abend = !(abend ?? dunkel()); drawRoom(); };
   }
-  const p = room.querySelector(".print"), so = room.querySelector(".sofa");
-  Object.assign(p.style, {width:sx(pw)+"px", height:sx(ph)+"px", bottom:bottom+"px",
+  const p = room.querySelector(".print"), bg = room.querySelector(".bg");
+  const datei = `img/raum-${nacht ? "abend" : "tag"}-${sx(RAUM.b)*devicePixelRatio > 1000 ? 1840 : 1000}.webp`;
+  if(bg.getAttribute("src") !== datei) bg.src = datei;
+  bg.style.width = sx(RAUM.b)+"px"; bg.style.height = sx(RAUM.h)+"px";
+  room.classList.toggle("abend", nacht);
+  room.querySelector(".licht").textContent = nacht ? "Tageslicht" : "Abendlicht";
+  p.classList.toggle("rahmen", !!f.c);
+  Object.assign(p.style, {width:sx(pw)+"px", height:sx(ph)+"px", bottom:sx(unten)+"px",
     border: f.c ? `${sx(fr)}px solid ${f.c}` : "0", padding: sx(pp)+"px", background: "#fbfaf7"});
-  Object.assign(so.style, {width:sx(210)+"px", height:sx(sofaH)+"px"});
   room.querySelector(".lbl").textContent = `${a} × ${b} cm mit Rand · Sofa 210 cm`;
 }
 new ResizeObserver(()=>roomOn && drawRoom()).observe(room);
