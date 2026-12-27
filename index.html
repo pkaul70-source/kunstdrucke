@@ -52,6 +52,9 @@ nav a:hover{color:var(--txo)}
 /* Hero */
 .hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);min-height:calc(100svh - 68px);max-height:900px}
 .hero .txt{padding:clamp(32px,6vw,80px) clamp(16px,4vw,56px);display:flex;flex-direction:column;justify-content:center;gap:24px;background:var(--dark);color:#f3efeb}
+/* Text beginnt immer auf derselben Linie wie Logo und Inhalt, auch auf sehr breiten Monitoren */
+@media(min-width:861px){.hero .txt{padding-left:clamp(16px,4vw,40px)}}
+@media(min-width:1241px){.hero{grid-template-columns:calc((100vw - 1240px)/2 + 580px) minmax(0,1fr)}.hero .txt{padding-left:calc((100vw - 1240px)/2 + 40px)}}
 .hero h1{font-size:clamp(40px,4.3vw,80px);letter-spacing:-.02em}
 .hero h1 span{display:block;color:var(--sun)}
 .hero p{font-size:18px;max-width:34em;margin:0;color:#cfc7c3}
