@@ -8,11 +8,12 @@ const WERKE=[
  {id:'03_frozen_moments',t:'Frozen Moments',v:1016/1418,g:2.3,o:[5,1.85,4.6],n:[-1,0,0],f:'#62a9c0',rb:'187006589',d:'Eisblau, Grau und tiefes Nachtblau im Hochformat, kühl, still und voller feiner Strukturen.'},
  {id:'06_crimson_rhythm',t:'Crimson Rhythm',v:1329/2000,g:2.35,o:[5,1.85,-5.4],n:[-1,0,0],f:'#ff9a4a',rb:'187315367',d:'Rote und gelbe Farbspritzer laufen im Hochformat über warmes Rosé und Orange. Rhythmus, den man fast hören kann.'},
  {id:'07_energie_der_veraenderung',t:'Energie der Veränderung',v:3200/2357,g:2.35,o:[0,1.9,-11],n:[0,0,1],f:'#f2701d',rb:'187318807',d:'Gelbe Schwünge jagen über glühendes Orange und Rot, dazwischen funken dunkelrote Spritzer. Wild, warm und immer in Bewegung.'},
+ {id:'04_light_and_motion',t:'Light and Motion',v:2000/1427,g:1.75,o:[0,1.78,-.26],n:[0,0,-1],f:'#f07a3a',rb:'187314579',d:'Leuchtendes Orange auf hellem Grund, schwungvolle Kreise und kobaltblaue Akzente. Licht in Bewegung.'},
  {id:'05_chromatic_storm',t:'Chromatic Storm',v:2000/1521,g:1.95,o:[-5,1.8,-5.4],n:[1,0,0],f:'#e8a08a',rb:'187006816',d:'Ein Sturm aus Gelb, Rosa und Türkis, dicht, schillernd und mit jedem Blick neu zu entdecken.'},
  {id:'01_color_explosion',t:'Color Explosion',v:994/2000,g:2.6,o:[-5,1.95,4.6],n:[1,0,0],f:'#f0308a',rb:'187006461',d:'Pink, Gelb und Orange prallen aufeinander: ein schlankes Hochformat voller Energie, das jeden Raum wachrüttelt.'}];
 const RX=5,RZ=11,RH=4.3,AUGE=1.66;                       // halbe Breite, halbe Länge, Höhe, Augenhöhe
 const WAND={x:1.95,z:.24,h:3.35};                         // freistehende Wand in der Mitte
-const BAENKE=[{x:0,z:5.6,w:1.9,d:.5},{x:0,z:-2.5,w:1.9,d:.5}];
+const BAENKE=[{x:0,z:5.6,w:1.9,d:.5},{x:0,z:-3.6,w:1.9,d:.5}];
 const ruhig=matchMedia('(prefers-reduced-motion:reduce)').matches;
 
 function ersatz(){ const e=$('ersatz'); e.hidden=false; const h=document.createElement('h1'); h.textContent='Abstract Emotions'; h.style.fontSize='46px'; const p=document.createElement('p'); p.textContent='Dein Browser kann den 3D-Raum gerade nicht zeigen. Hier sind die Bilder von Peter Kaul.'; e.append(h,p);
@@ -28,7 +29,7 @@ const V=(x,y,z)=>new T.Vector3(x,y,z), aniso=Math.min(8,R.capabilities.getMaxAni
 
 // ---------- Licht: ein Strahler je Bild, dazu der farbige Widerschein des Bildes im Raum ----------
 const L=WERKE.map(w=>{ const o=V(...w.o),n=V(...w.n),p=o.clone().addScaledVector(n,2.35); p.y=RH-.42; return {p,r:o.clone().sub(p).normalize(),o:o.clone().addScaledVector(n,.25),f:new T.Color(w.f)}; });
-for(const [o,n] of [[[0,2.1,RZ],[0,0,-1]],[[0,2,-WAND.z],[0,0,-1]]]){ const a=V(...o),p=a.clone().addScaledVector(V(...n),2.3); p.y=RH-.42; L.push({p,r:a.clone().sub(p).normalize(),o:a.clone().addScaledVector(V(...n),.3),f:new T.Color('#3a2d1c'),s:.3}); }
+for(const [o,n] of [[[0,2.1,RZ],[0,0,-1]],[[RX,2,-.4],[-1,0,0]]]){ const a=V(...o),p=a.clone().addScaledVector(V(...n),2.3); p.y=RH-.42; L.push({p,r:a.clone().sub(p).normalize(),o:a.clone().addScaledVector(V(...n),.3),f:new T.Color('#3a2d1c'),s:.3}); }
 const NL=L.length, gem={lp:{value:L.map(l=>l.p)},lr:{value:L.map(l=>l.r)},lo:{value:L.map(l=>l.o)},lf:{value:L.map(l=>l.f)},ls:{value:L.map(l=>l.s||1)}};
 const VS=`varying vec3 wp;varying vec3 wn;varying vec2 vu;void main(){vu=uv;vec4 w=modelMatrix*vec4(position,1.);wp=w.xyz;wn=normalize(mat3(modelMatrix)*normal);gl_Position=projectionMatrix*viewMatrix*w;}`;
 const LICHT=`#define NL ${NL}
@@ -95,7 +96,7 @@ function schild(w,h,px,mal){ const c=document.createElement('canvas'); c.width=w
 function beschriften(){
   WERKE.forEach(w=>{ const m=schild(.30,.16,1100,(g,W,H)=>{ g.fillStyle='#cfc8bd'; g.fillRect(0,0,W,H); g.fillStyle='#1c1815'; let s=42; do{ g.font=`600 ${s}px Cormorant,Georgia,serif`; s-=2; }while(g.measureText(w.t).width>W-44); g.fillText(w.t,22,70); g.font='400 25px Jost,sans-serif'; g.fillStyle='#4a423a'; g.fillText('Peter Kaul',22,112); g.fillText('Acryl',22,145); }); setz(m,[w.o[0],1.25,w.o[2]],w.n,.012,w.b/2+.32); haus.add(m); });
   const t=schild(4.6,1.6,260,(g,W,H)=>{ g.textAlign='center'; g.fillStyle='#efe3cd'; g.font='500 150px Cormorant,Georgia,serif'; g.fillText('Abstract Emotions',W/2,H*.48); g.font='400 50px Jost,sans-serif'; g.fillStyle='#d9b46a'; g.fillText('Peter Kaul',W/2,H*.75); }); setz(t,[0,2.1,RZ],[0,0,-1],.01); haus.add(t);
-  const u=schild(3,1.3,330,(g,W,H)=>{ g.textAlign='center'; g.fillStyle='#efe3cd'; g.font='500 112px Cormorant,Georgia,serif'; g.fillText('Seit 30 Jahren',W/2,H*.42); g.fillText('in Acryl',W/2,H*.70); }); setz(u,[0,2.05,-WAND.z],[0,0,-1],.01); haus.add(u); }
+  const u=schild(3,1.3,330,(g,W,H)=>{ g.textAlign='center'; g.fillStyle='#efe3cd'; g.font='500 112px Cormorant,Georgia,serif'; g.fillText('Seit 30 Jahren',W/2,H*.42); g.fillText('in Acryl',W/2,H*.70); }); setz(u,[RX,2.05,-.4],[-1,0,0],.01); haus.add(u); }
 
 // ---------- Wegfindung: Raster mit Abstand zu Wänden und Bänken ----------
 const RA=.25,GX=Math.round(RX*2/RA),GZ=Math.round(RZ*2/RA),AB=.5;

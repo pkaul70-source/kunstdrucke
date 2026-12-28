@@ -48,7 +48,7 @@ header a:hover{text-decoration:underline}
 .titel{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:20px 48px;padding-top:clamp(28px,5vw,72px)}
 h1{font-size:clamp(54px,9.6vw,146px);font-weight:300;letter-spacing:-.03em;line-height:.95}
 .titel p{max-width:27em;color:var(--leise);font-size:19px;padding-bottom:.5em}
-.reihe{--u:calc((min(100vw,1400px) - 2*var(--rand))/578);display:flex;align-items:center;justify-content:space-between;list-style:none;margin:0 auto;max-width:1400px;padding:clamp(44px,6vw,88px) var(--rand) clamp(56px,7vw,104px)}
+.reihe{--u:calc((min(100vw,1400px) - 2*var(--rand))/680);display:flex;align-items:center;justify-content:space-between;list-style:none;margin:0 auto;max-width:1400px;padding:clamp(44px,6vw,88px) var(--rand) clamp(56px,7vw,104px)}
 .reihe button{display:block;padding:0;border:0;background:none;cursor:pointer;width:calc(var(--cm)*var(--u))}
 .reihe img,.bild img{box-shadow:0 1px 2px rgba(0,0,0,.5),0 18px 34px -8px rgba(0,0,0,.6)}
 .reihe img{width:100%;height:auto;transition:transform .35s cubic-bezier(.2,.7,.2,1)}
@@ -201,7 +201,7 @@ dialog{border:1px solid var(--line)}
   </div></section>
 
   <section class="film" id="film"><div class="wrap">
-    <div class="kopf"><h2>Rundgang im Film</h2><p>Eine Minute durch meine Galerie, vorbei an allen sechs Bildern. Oder du <a href="galerie/" target="_blank" rel="noopener">läufst selbst hindurch</a>.</p></div>
+    <div class="kopf"><h2>Rundgang im Film</h2><p>Eine Minute durch meine Galerie, vorbei an sechs Bildern. Oder du <a href="galerie/" target="_blank" rel="noopener">läufst selbst hindurch</a>.</p></div>
     <div class="leinwand" id="leinwand">
       <img src="img/galerie-film-1600.webp" srcset="img/galerie-film-900.webp 900w, img/galerie-film-1600.webp 1600w" sizes="(max-width:1400px) 94vw, 1300px" width="1600" height="900" loading="lazy" alt="Blick in die Galerie: dunkler Raum mit Holzboden, an den Wänden angestrahlte Acrylbilder">
       <button type="button" id="filmstart" aria-label="Film abspielen"><svg viewBox="0 0 80 80" width="80" height="80" aria-hidden="true"><circle cx="40" cy="40" r="39" fill="#cda75a"/><path d="M32 24l26 16-26 16z" fill="#17140d"/></svg></button>
@@ -285,7 +285,7 @@ const WORKS = [
   {id:"01_color_explosion", f:"#f0308a",  t:"Color Explosion",  w:994, h:2000, s:[[20,30],[30,46],[41,61],[61,91]], rb:"https://www.redbubble.com/de/shop/ap/187006461", p:["Kunstdruck","Gerahmter Kunstdruck","Poster","Fotodruck"], d:"Pink, Gelb und Orange prallen aufeinander: ein schlankes Hochformat voller Energie, das jeden Raum wachrüttelt."},
   {id:"02_fire_and_passion", f:"#e01f2d", t:"Fire and Passion", w:1492,h:1024, s:[[30,23],[36,28],[61,46],[102,76]], rb:"https://www.redbubble.com/de/shop/ap/187006698", p:P5, d:"Glühendes Rot und Violett, durchzogen von gelben Funken und blauen Strömen. Pure Leidenschaft."},
   {id:"03_frozen_moments", f:"#62a9c0",   t:"Frozen Moments",   w:1016,h:1418, s:[[23,30],[28,36],[46,61],[76,102]], rb:"https://www.redbubble.com/de/shop/ap/187006589", p:P5, d:"Eisblau, Grau und tiefes Nachtblau im Hochformat, kühl, still und voller feiner Strukturen."},
-  {id:"04_light_and_motion", t:"Light and Motion", w:2000,h:1427, rb:"", p:P5, d:"Leuchtendes Orange auf hellem Grund, schwungvolle Kreise und kobaltblaue Akzente. Licht in Bewegung."},
+  {id:"04_light_and_motion", f:"#f0642a", t:"Light and Motion", w:2000,h:1427, s:[[30,23],[36,28],[61,46],[102,76]], rb:"https://www.redbubble.com/de/shop/ap/187314579", p:P5, d:"Leuchtendes Orange auf hellem Grund, schwungvolle Kreise und kobaltblaue Akzente. Licht in Bewegung."},
   {id:"05_chromatic_storm", f:"#5fd6c4",  t:"Chromatic Storm",  w:2000,h:1521, s:[[25,20],[36,28],[51,41],[76,61]], rb:"https://www.redbubble.com/de/shop/ap/187006816", p:P5, d:"Ein Sturm aus Gelb, Rosa und Türkis, dicht, schillernd und mit jedem Blick neu zu entdecken."},
   {id:"06_crimson_rhythm", f:"#ffd91a",   t:"Crimson Rhythm",   w:1329,h:2000, s:[[23,30],[30,41],[46,61],[61,91]], rb:"https://www.redbubble.com/de/shop/ap/187315367", p:P5, d:"Rote und gelbe Farbspritzer laufen im Hochformat über warmes Rosé und Orange. Rhythmus, den man fast hören kann."},
   {id:"07_energie_der_veraenderung", f:"#f2701d", t:"Energie der Veränderung", w:3200,h:2357, s:[[25,20],[36,28],[51,41],[102,76]], rb:"https://www.redbubble.com/de/shop/ap/187318807", p:P5, d:"Gelbe Schwünge jagen über glühendes Orange und Rot, dazwischen funken dunkelrote Spritzer. Wild, warm und immer in Bewegung."}
