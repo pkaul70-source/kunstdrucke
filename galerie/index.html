@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Galerie Abstract Emotions, Peter Kaul</title>
+<link rel="icon" href="data:,">
+<meta name="description" content="Virtueller Rundgang durch eine 3D-Galerie mit sechs abstrakten Acrylbildern von Peter Kaul aus Düren.">
+<meta property="og:title" content="Galerie Abstract Emotions von Peter Kaul">
+<meta property="og:description" content="Lauf durch eine virtuelle Galerie mit sechs Acrylbildern.">
+<meta property="og:image" content="https://pkaul70-source.github.io/kunstdrucke/galerie/vorschau.jpg">
+<meta property="og:type" content="website">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>
+@font-face{font-family:Cormorant;src:url(../schrift/cormorant.woff2) format("woff2");font-weight:300 700;font-display:swap}
+@font-face{font-family:Jost;src:url(../schrift/jost.woff2) format("woff2");font-weight:300 700;font-display:swap}
+:root{color-scheme:dark;--bg:#0c0b0b;--ink:#f3efe8;--leise:#bdb5aa;--gold:#d9b46a;--u:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Jost,"Segoe UI",sans-serif;overflow:hidden;overscroll-behavior:none}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;outline:0;cursor:grab}
+canvas.zieht{cursor:grabbing}canvas.ziel{cursor:pointer}
+button,.link{font:500 16px/1 Jost,"Segoe UI",sans-serif;min-height:46px;padding:0 20px;border-radius:3px;border:1px solid rgba(243,239,232,.34);background:rgba(12,11,11,.62);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;white-space:nowrap}
+button:hover,.link:hover{border-color:var(--gold)}
+button:focus-visible,.link:focus-visible,canvas:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.voll{background:var(--gold);border-color:var(--gold);color:#17120a}.voll:hover{background:#e9c988}
+button:disabled{opacity:.5;cursor:default}
+h1,h2{font-family:Cormorant,Georgia,serif;font-weight:500;line-height:1.05;margin:0}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+#start{position:fixed;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:0 max(6vw,20px) calc(7vh + var(--u));background:linear-gradient(to top,rgba(8,7,7,.94) 0,rgba(8,7,7,.72) 34%,rgba(8,7,7,0) 68%);transition:opacity .7s;pointer-events:none}
+#start>*{pointer-events:auto}#start.weg{opacity:0;visibility:hidden;transition:opacity .7s,visibility 0s .7s}
+#start h1{font-size:clamp(46px,9vw,92px)}
+#start p{margin:10px 0 24px;max-width:46ch;color:var(--leise);font-size:18px}
+.reihe{display:flex;flex-wrap:wrap;gap:12px}
+.fuss{display:flex;flex-wrap:wrap;gap:4px 22px;margin-top:14px}.fuss a{color:var(--leise);font-size:15px;padding:10px 0;text-underline-offset:.3em;text-decoration-thickness:1px}.fuss a:hover{color:var(--gold)}
+#karte{position:fixed;left:max(3vw,16px);bottom:calc(86px + var(--u));width:min(400px,calc(100vw - 32px));padding:20px 22px;background:rgba(14,12,12,.86);border-radius:4px;transition:opacity .4s,transform .4s}
+#karte.weg{opacity:0;visibility:hidden;transform:translateY(10px)}
+#karte h2{font-size:32px;padding-right:44px}#karte p{margin:8px 0 16px;color:var(--leise)}
+#karte .zu{position:absolute;right:8px;top:8px;width:44px;min-height:44px;padding:0;border:0;background:none;font-size:24px}
+#leiste{position:fixed;left:0;right:0;bottom:0;padding:14px max(3vw,16px) calc(16px + var(--u));display:flex;gap:10px;align-items:center;transition:opacity .5s}
+#leiste.weg{opacity:0;visibility:hidden}
+#leiste .rechts{margin-left:auto;display:flex;gap:10px}
+#tipp{position:fixed;left:50%;top:calc(18px + env(safe-area-inset-top,0px));transform:translateX(-50%);width:max-content;max-width:calc(100vw - 32px);padding:10px 18px;background:rgba(12,11,11,.74);border-radius:3px;text-align:center;font-size:16px;transition:opacity .6s}
+#tipp.weg{opacity:0;visibility:hidden}
+#ersatz{position:fixed;inset:0;overflow:auto;background:var(--bg);padding:32px max(5vw,16px)}
+#ersatz img{width:100%;max-width:760px;height:auto;display:block;margin:28px 0 10px}#ersatz a{color:var(--gold)}
+@media(max-width:560px){#karte{bottom:calc(74px + var(--u));left:12px;width:calc(100vw - 24px);padding:14px 16px}#karte h2{font-size:27px}#karte p{margin:5px 0 12px;font-size:16px;line-height:1.4}button,.link{padding:0 15px}#leiste{padding-inline:12px;gap:8px}#leiste .rechts{gap:8px}#voll{display:none}}
+@media(max-height:480px){#start h1{font-size:44px}#start p{margin:6px 0 14px;font-size:16px}#karte{bottom:calc(76px + var(--u));padding:12px 16px;width:270px}#karte p{display:none}#karte h2{margin-bottom:10px;font-size:26px}}
+</style>
+</head>
+<body>
+<canvas id="raum" tabindex="0" role="img" aria-label="Begehbarer Galerieraum mit sechs Acrylbildern. Pfeiltasten bewegen, die Knöpfe unten führen von Bild zu Bild."></canvas>
+<div id="tipp" class="weg" role="status"></div>
+<section id="karte" class="weg" aria-live="polite"><button class="zu" id="zu" aria-label="Bildtext schließen">×</button><h2 id="kt"></h2><p id="kd"></p><a class="link voll" id="kl" target="_blank" rel="noopener">Als Kunstdruck ansehen</a></section>
+<nav id="leiste" class="weg" aria-label="Rundgang"><button id="vor">Zurück</button><button id="nach">Nächstes Bild</button><div class="rechts"><button id="tour">Rundgang</button><button id="voll">Vollbild</button></div></nav>
+<section id="start"><h1>Abstract Emotions</h1><p id="lade">Eine Galerie mit sechs Acrylbildern von Peter Kaul. Lauf hindurch und bleib stehen, wo es dir gefällt.</p><div class="reihe"><button class="voll" id="rein" disabled>Bilder werden aufgehängt …</button><button id="fuehrung" disabled>Rundgang starten</button></div><nav class="fuss" aria-label="Weitere Seiten"><a href="https://www.kaul-digital.com/kunstdrucke/">Zu den Kunstdrucken</a><a href="https://www.kaul-digital.com/about/">Impressum</a><a href="https://www.kaul-digital.com/j/privacy">Datenschutz</a></nav></section>
+<div id="ersatz" hidden></div>
+<script type="module" src="galerie.js"></script>
+</body>
+</html>
