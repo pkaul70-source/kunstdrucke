@@ -19,7 +19,8 @@
 @font-face{font-family:Jost;src:url(schrift/jost.woff2) format("woff2");font-weight:100 900;font-display:swap}
 @font-face{font-family:Cormorant;src:url(schrift/cormorant.woff2) format("woff2");font-weight:300 700;font-display:swap}
 @font-face{font-family:Cormorant;src:url(schrift/cormorant-kursiv.woff2) format("woff2");font-weight:300 700;font-style:italic;font-display:swap}
-:root{color-scheme:light;--wand:#2c2f33;--tief:#232629;--bg:#fff;--bg2:#eceef0;--card:#fff;--ink:#232629;--mut:#5b6066;--line:#d3d6da;--hell:#f7f7f6;--leise:#bfc3c8;--acc:#cda75a;--acc2:#ddbb74;--auf:#232629;--lin:#8f6d24;--txo:#7a5b18;
+/* Schwarz wie auf kaul-digital.com: #0b0b0e und #131318 */
+:root{color-scheme:dark;--wand:#0b0b0e;--tief:#0b0b0e;--bg:#0b0b0e;--bg2:#131318;--card:#1b1b22;--ink:#f5f2ec;--mut:#b3aea6;--line:rgba(255,255,255,.16);--hell:#f5f2ec;--leise:#b3aea6;--acc:#cda75a;--acc2:#ddbb74;--auf:#17140d;--lin:#cda75a;--txo:#ddbb74;
 --f1:Cormorant,"Iowan Old Style","Palatino Linotype",Georgia,serif;--f2:Jost,"Century Gothic",Futura,system-ui,sans-serif;--rand:clamp(20px,4.5vw,64px)}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth}
@@ -55,7 +56,7 @@ h1{font-size:clamp(54px,9.6vw,146px);font-weight:300;letter-spacing:-.03em;line-
 @media(max-width:760px){.reihe{--u:2.75px;justify-content:flex-start;gap:34px;overflow-x:auto;scroll-snap-type:x proximity;scroll-padding-inline:var(--rand);scrollbar-width:none}.reihe li{flex:none;scroll-snap-align:start}}
 
 /* Laufband: ruhig, hält beim Darüberfahren oder Antippen an */
-.band{overflow:hidden;background:var(--tief);color:var(--acc2);border-block:1px solid rgba(205,167,90,.38);cursor:pointer;user-select:none;-webkit-user-select:none}
+.band{overflow:hidden;background:var(--bg2);color:var(--acc2);border-block:1px solid rgba(205,167,90,.38);cursor:pointer;user-select:none;-webkit-user-select:none}
 .band div{display:flex;width:max-content;animation:lauf 80s linear infinite}
 .band span{font:italic 400 clamp(25px,2.4vw,34px)/1 var(--f1);white-space:nowrap;padding:18px 0 21px;margin-right:clamp(48px,6vw,96px)}
 .band:hover div,.band.halt div{animation-play-state:paused}
@@ -78,22 +79,22 @@ h1{font-size:clamp(54px,9.6vw,146px);font-weight:300;letter-spacing:-.03em;line-
 @media(max-width:760px){.paar{flex-direction:column;gap:56px}.werk{flex:none;width:100%}.werk.hoch .bild{width:76%}}
 
 /* Original: Ausschnitt in Originalschärfe */
-.original{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:580px}
+.original{background:var(--bg2);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:580px}
 .original .nah{background:url(img/06_crimson_rhythm-1600.webp) 42% 28%/1100px auto;min-height:340px}
 .original .txt{padding:clamp(48px,7vw,104px) var(--rand) clamp(48px,7vw,104px) clamp(20px,6vw,96px);display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:20px;max-width:720px}
 .original .txt p{max-width:33em}
 @media(max-width:760px){.original{grid-template-columns:1fr}.original .txt{padding-inline:var(--rand)}}
 
 /* Druckarten */
-.druck{background:var(--bg2);padding-block:clamp(56px,7vw,104px)}
+.druck{background:var(--bg);padding-block:clamp(56px,7vw,104px)}
 .zwei{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:32px clamp(32px,6vw,96px)}
 .zwei>div>p{margin-top:16px;max-width:24em}
 .zwei .btn{margin-top:28px}
-dl{margin:0}dl div{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);gap:4px 28px;padding:20px 0;border-bottom:1px solid #c5c9ce}dl div:first-child{padding-top:6px}dl div:last-child{border:0}
+dl{margin:0}dl div{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);gap:4px 28px;padding:20px 0;border-bottom:1px solid var(--line)}dl div:first-child{padding-top:6px}dl div:last-child{border:0}
 dt{font:500 28px/1.15 var(--f1)}dd{margin:0;color:var(--mut)}
 @media(max-width:760px){.zwei,dl div{grid-template-columns:1fr}}
 
-.fragen{padding-block:clamp(56px,7vw,104px)}
+.fragen{background:var(--bg2);padding-block:clamp(56px,7vw,104px)}
 details{border-bottom:1px solid var(--line)}
 summary{cursor:pointer;font:500 25px/1.25 var(--f1);padding:16px 0;list-style:none;display:flex;justify-content:space-between;gap:16px}
 summary::-webkit-details-marker{display:none}
@@ -153,6 +154,8 @@ dialog,.chips button,.tabs button,.licht,.room .lbl{border-radius:0}
 .cfg h2{font-size:clamp(36px,3.6vw,50px)}.opt h4{font-family:var(--f2)}
 .plist{margin:0;padding-left:20px;columns:2;column-gap:24px;font-size:16px}
 .buy p{flex:1 1 180px}
+.view{background:#3a3c41} /* heller als die Seite, damit man auch den schwarzen Rahmen sieht */
+dialog{border:1px solid var(--line)}
 .ds summary{justify-content:flex-start;font-family:var(--f2)}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
