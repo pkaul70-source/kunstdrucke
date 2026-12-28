@@ -78,6 +78,17 @@ h1{font-size:clamp(54px,9.6vw,146px);font-weight:300;letter-spacing:-.03em;line-
 .taten button:hover,.taten a:hover{color:#fff}
 @media(max-width:760px){.paar{flex-direction:column;gap:56px}.werk{flex:none;width:100%}.werk.hoch .bild{width:76%}}
 
+/* Film: YouTube wird erst nach dem Klick geladen */
+.film{background:var(--bg);padding-block:clamp(56px,7vw,104px)}
+.film .kopf{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px 48px;margin-bottom:clamp(24px,3.4vw,44px)}
+.film .kopf p{max-width:29em;color:var(--leise)}
+.leinwand{position:relative;aspect-ratio:16/9;background:#000;overflow:hidden}
+.leinwand img,.leinwand iframe{position:absolute;inset:0;width:100%;height:100%;border:0;object-fit:cover}
+.leinwand button{position:absolute;inset:0;width:100%;height:100%;border:0;background:none;cursor:pointer;display:grid;place-items:center}
+.leinwand svg{transition:transform .25s;filter:drop-shadow(0 6px 20px rgba(0,0,0,.6))}.leinwand button:hover svg{transform:scale(1.08)}
+.hinweis{margin-top:14px;font-size:16px;color:var(--leise)}.hinweis a,.film .kopf a{color:var(--acc2);text-underline-offset:.3em}
+@media(max-width:560px){.leinwand svg{width:60px;height:60px}}
+
 /* Original: Ausschnitt in Originalschärfe */
 .original{background:var(--bg2);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:580px}
 .original .nah{background:url(img/06_crimson_rhythm-1600.webp) 42% 28%/1100px auto;min-height:340px}
@@ -189,6 +200,15 @@ dialog{border:1px solid var(--line)}
     <div id="grid"></div>
   </div></section>
 
+  <section class="film" id="film"><div class="wrap">
+    <div class="kopf"><h2>Rundgang im Film</h2><p>Eine Minute durch meine Galerie, vorbei an allen sechs Bildern. Oder du <a href="galerie/" target="_blank" rel="noopener">läufst selbst hindurch</a>.</p></div>
+    <div class="leinwand" id="leinwand">
+      <img src="img/galerie-film-1600.webp" srcset="img/galerie-film-900.webp 900w, img/galerie-film-1600.webp 1600w" sizes="(max-width:1400px) 94vw, 1300px" width="1600" height="900" loading="lazy" alt="Blick in die Galerie: dunkler Raum mit Holzboden, an den Wänden angestrahlte Acrylbilder">
+      <button type="button" id="filmstart" aria-label="Film abspielen"><svg viewBox="0 0 80 80" width="80" height="80" aria-hidden="true"><circle cx="40" cy="40" r="39" fill="#cda75a"/><path d="M32 24l26 16-26 16z" fill="#17140d"/></svg></button>
+    </div>
+    <p class="hinweis">Beim Abspielen wird der Film von YouTube geladen, dabei gehen Daten an Google. <a href="https://youtu.be/0zMw7t05dx4" target="_blank" rel="noopener">Direkt bei YouTube ansehen</a></p>
+  </div></section>
+
   <section class="original" id="original">
     <div class="nah" role="img" aria-label="Nahaufnahme von Crimson Rhythm: gelbe und rote Farbspritzer auf Rosé"></div>
     <div class="txt">
@@ -222,6 +242,7 @@ dialog{border:1px solid var(--line)}
   <details class="ds"><summary>Datenschutz auf dieser Seite</summary>
       <p>Diese Seite wird über GitHub Pages bereitgestellt. Beim Aufruf können technisch erforderliche Verbindungsdaten (z. B. IP-Adresse, Zeitpunkt und aufgerufene Datei) in Server-Protokollen verarbeitet werden. Anbieter ist GitHub, Inc., Näheres in der <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener">Datenschutzerklärung von GitHub</a>. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO (sicherer und zuverlässiger Betrieb der Website).</p>
       <p>Die Seite setzt selbst keine Cookies und nutzt keine Analyse-Dienste. Erst wenn du auf einen Redbubble-Link klickst, werden Daten an Redbubble übermittelt, dort gelten die <a href="https://www.redbubble.com/privacy" target="_blank" rel="noopener">Datenschutzhinweise von Redbubble</a>.</p>
+      <p>Der Film wird erst geladen, wenn du auf Abspielen klickst (Einwilligung, Art. 6 Abs. 1 lit. a DSGVO). Dann verbindet sich dein Browser im erweiterten Datenschutzmodus mit YouTube, einem Dienst der Google Ireland Limited. Dabei werden unter anderem deine IP-Adresse und Angaben zum Browser übertragen, auch in die USA, und YouTube kann Informationen auf deinem Gerät speichern. Näheres in der <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Datenschutzerklärung von Google</a>.</p>
     </details>
 </div></footer>
 
@@ -319,6 +340,7 @@ $("#reihe").onclick = e => { const b = e.target.closest("[data-i]"); if(b) openW
 }
 $("#grid").onclick = e => { const v = e.target.closest("[data-wand]"); if(v) return openWork(+v.dataset.wand, true); const b = e.target.closest("[data-i]"); if(b) openWork(+b.dataset.i); };
 document.querySelectorAll("#reihe [data-i], #grid [data-i]").forEach(b => farbe(b, WORKS[b.dataset.i].f));
+$("#filmstart").onclick = () => { const f = document.createElement("iframe"); f.src = "https://www.youtube-nocookie.com/embed/0zMw7t05dx4?autoplay=1&rel=0&hl=de"; f.title = "Rundgang durch die Galerie von Peter Kaul"; f.allow = "autoplay; fullscreen; encrypted-media; picture-in-picture"; f.allowFullscreen = true; f.referrerPolicy = "strict-origin-when-cross-origin"; $("#leinwand").replaceChildren(f); f.focus(); };
 $("#matlist").innerHTML = FORMATS.map(m=>`<div><dt>${m.t}</dt><dd>${m.d}</dd></div>`).join("");
 
 /* --- Motiv-Ansicht --- */
