@@ -157,6 +157,8 @@ dialog,.chips button,.tabs button,.licht,.room .lbl{border-radius:0}
 .view{background:#3a3c41} /* heller als die Seite, damit man auch den schwarzen Rahmen sieht */
 dialog{border:1px solid var(--line)}
 .ds summary{justify-content:flex-start;font-family:var(--f2)}
+/* Mauszeiger als Pinsel, nur mit echter Maus. --pinsel setzt das Skript */
+@media(hover:hover) and (pointer:fine){html{cursor:var(--pinsel,auto),auto}html *{cursor:inherit!important}[style*="--pinsel"]{cursor:var(--pinsel),pointer!important}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -253,17 +255,18 @@ dialog{border:1px solid var(--line)}
 /* ===== Einstellungen =====
    Motive ohne Redbubble-Link (rb: "") werden ausgeblendet.
    Zum Einblenden den Link vom Redbubble-Motiv bei rb und die Kunstdruck-Größen (cm) bei s eintragen.
+   f = Farbe des Pinsels (Mauszeiger) über dem Bild. Fehlt sie, ist er gold.
    s = Außenmaße der Kunstdrucke laut Redbubble (geprüft 27.12.2026), inklusive weißem Rand. */
 const SHOP = { redbubble: "https://www.redbubble.com/de/people/PeterKaul/shop" };
 const P5 = ["Kunstdruck","Gerahmter Kunstdruck","Leinwanddruck","Poster","Fotodruck"];
 const WORKS = [
-  {id:"01_color_explosion",  t:"Color Explosion",  w:994, h:2000, s:[[20,30],[30,46],[41,61],[61,91]], rb:"https://www.redbubble.com/de/shop/ap/187006461", p:["Kunstdruck","Gerahmter Kunstdruck","Poster","Fotodruck"], d:"Pink, Gelb und Orange prallen aufeinander: ein schlankes Hochformat voller Energie, das jeden Raum wachrüttelt."},
-  {id:"02_fire_and_passion", t:"Fire and Passion", w:1492,h:1024, s:[[30,23],[36,28],[61,46],[102,76]], rb:"https://www.redbubble.com/de/shop/ap/187006698", p:P5, d:"Glühendes Rot und Violett, durchzogen von gelben Funken und blauen Strömen. Pure Leidenschaft."},
-  {id:"03_frozen_moments",   t:"Frozen Moments",   w:1016,h:1418, s:[[23,30],[28,36],[46,61],[76,102]], rb:"https://www.redbubble.com/de/shop/ap/187006589", p:P5, d:"Eisblau, Grau und tiefes Nachtblau im Hochformat, kühl, still und voller feiner Strukturen."},
+  {id:"01_color_explosion", f:"#f0308a",  t:"Color Explosion",  w:994, h:2000, s:[[20,30],[30,46],[41,61],[61,91]], rb:"https://www.redbubble.com/de/shop/ap/187006461", p:["Kunstdruck","Gerahmter Kunstdruck","Poster","Fotodruck"], d:"Pink, Gelb und Orange prallen aufeinander: ein schlankes Hochformat voller Energie, das jeden Raum wachrüttelt."},
+  {id:"02_fire_and_passion", f:"#e01f2d", t:"Fire and Passion", w:1492,h:1024, s:[[30,23],[36,28],[61,46],[102,76]], rb:"https://www.redbubble.com/de/shop/ap/187006698", p:P5, d:"Glühendes Rot und Violett, durchzogen von gelben Funken und blauen Strömen. Pure Leidenschaft."},
+  {id:"03_frozen_moments", f:"#62a9c0",   t:"Frozen Moments",   w:1016,h:1418, s:[[23,30],[28,36],[46,61],[76,102]], rb:"https://www.redbubble.com/de/shop/ap/187006589", p:P5, d:"Eisblau, Grau und tiefes Nachtblau im Hochformat, kühl, still und voller feiner Strukturen."},
   {id:"04_light_and_motion", t:"Light and Motion", w:2000,h:1427, rb:"", p:P5, d:"Leuchtendes Orange auf hellem Grund, schwungvolle Kreise und kobaltblaue Akzente. Licht in Bewegung."},
-  {id:"05_chromatic_storm",  t:"Chromatic Storm",  w:2000,h:1521, s:[[25,20],[36,28],[51,41],[76,61]], rb:"https://www.redbubble.com/de/shop/ap/187006816", p:P5, d:"Ein Sturm aus Gelb, Rosa und Türkis, dicht, schillernd und mit jedem Blick neu zu entdecken."},
-  {id:"06_crimson_rhythm",   t:"Crimson Rhythm",   w:1329,h:2000, s:[[23,30],[30,41],[46,61],[61,91]], rb:"https://www.redbubble.com/de/shop/ap/187315367", p:P5, d:"Rote und gelbe Farbspritzer laufen im Hochformat über warmes Rosé und Orange. Rhythmus, den man fast hören kann."},
-  {id:"07_energie_der_veraenderung", t:"Energie der Veränderung", w:2048,h:1500, s:[[25,20],[36,28],[51,41],[102,76]], rb:"https://www.redbubble.com/de/shop/ap/187318807", p:P5, d:"Gelbe Schwünge jagen über warmes Ocker, dazwischen funken dunkelrote Spritzer. Wild, warm und immer in Bewegung."}
+  {id:"05_chromatic_storm", f:"#5fd6c4",  t:"Chromatic Storm",  w:2000,h:1521, s:[[25,20],[36,28],[51,41],[76,61]], rb:"https://www.redbubble.com/de/shop/ap/187006816", p:P5, d:"Ein Sturm aus Gelb, Rosa und Türkis, dicht, schillernd und mit jedem Blick neu zu entdecken."},
+  {id:"06_crimson_rhythm", f:"#ffd91a",   t:"Crimson Rhythm",   w:1329,h:2000, s:[[23,30],[30,41],[46,61],[61,91]], rb:"https://www.redbubble.com/de/shop/ap/187315367", p:P5, d:"Rote und gelbe Farbspritzer laufen im Hochformat über warmes Rosé und Orange. Rhythmus, den man fast hören kann."},
+  {id:"07_energie_der_veraenderung", f:"#dd9d1f", t:"Energie der Veränderung", w:2048,h:1500, s:[[25,20],[36,28],[51,41],[102,76]], rb:"https://www.redbubble.com/de/shop/ap/187318807", p:P5, d:"Gelbe Schwünge jagen über warmes Ocker, dazwischen funken dunkelrote Spritzer. Wild, warm und immer in Bewegung."}
 ].filter(w => w.rb);
 const FORMATS = [
   {t:"Kunstdruck",           d:"Schweres, mattes Kunstdruckpapier mit weißem Rand, leicht selbst zu rahmen."},
@@ -285,6 +288,11 @@ const img = (w,s=800) => `img/${w.id}-${s}.webp`;
 const sizes = w => w.s;
 $("#rbShop").href = SHOP.redbubble;
 
+
+/* --- Mauszeiger: Pinsel mit nasser Spitze. Die Spitze ist der Klickpunkt. --- */
+const pinsel = c => `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="42" height="42"><g transform="translate(4 38) rotate(45)" stroke-linejoin="round"><g fill="#fff" stroke="#fff" stroke-width="3.4"><path d="M0 0C-6-5-5.5-11-3.4-15V-22C-4.4-30-2-41 0-46 2-41 4.4-30 3.4-22V-15C5.5-11 6-5 0 0Z"/></g><g stroke="#17140d" stroke-width="1"><path fill="#a5602f" d="M-3.4-22C-4.4-30-2-41 0-46 2-41 4.4-30 3.4-22Z"/><path fill="#d9dce0" d="M-3.4-22H3.4V-15H-3.4Z"/><path fill="${c}" d="M0 0C-6-5-5.5-11-3.4-15H3.4C5.5-11 6-5 0 0Z"/></g></g></svg>`)}") 4 38`;
+const farbe = (el, c = "#cda75a") => el.style.setProperty("--pinsel", pinsel(c));
+farbe(document.documentElement);
 
 /* --- Wand im Kopf: Breite in cm nach der größten Druckgröße, damit das Größenverhältnis stimmt --- */
 $("#reihe").innerHTML = WORKS.map((w,i)=>`<li><button data-i="${i}" aria-label="${w.t} ansehen" style="--cm:${w.s.at(-1)[0]}"><img src="${img(w)}" alt="" width="${w.w}" height="${w.h}"></button></li>`).join("");
@@ -309,6 +317,7 @@ $("#reihe").onclick = e => { const b = e.target.closest("[data-i]"); if(b) openW
   </article>`; }).join("")}</div>`).join("");
 }
 $("#grid").onclick = e => { const v = e.target.closest("[data-wand]"); if(v) return openWork(+v.dataset.wand, true); const b = e.target.closest("[data-i]"); if(b) openWork(+b.dataset.i); };
+document.querySelectorAll("#reihe [data-i], #grid [data-i]").forEach(b => farbe(b, WORKS[b.dataset.i].f));
 $("#matlist").innerHTML = FORMATS.map(m=>`<div><dt>${m.t}</dt><dd>${m.d}</dd></div>`).join("");
 
 /* --- Motiv-Ansicht --- */
@@ -318,6 +327,7 @@ function openWork(i, wand = false){
   cur = {i, size:2, frame:"none"};
   const w = WORKS[i];
   $("#pdTitle").textContent = w.t;
+  farbe(pd, w.f);
   $("#pdText").textContent = w.d;
   $("#pdProducts").innerHTML = w.p.map(x=>`<li>${x}</li>`).join("");
   $("#buy").href = w.rb;
