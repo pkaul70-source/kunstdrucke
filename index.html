@@ -96,7 +96,7 @@ section{padding:clamp(56px,9vw,110px) 0}
 .work:focus-visible{outline:3px solid var(--lin);outline-offset:4px}
 .work .meta{display:flex;justify-content:space-between;gap:12px;align-items:baseline}
 .work h3{font-size:22px}
-.work .meta span{white-space:nowrap;font-weight:700}
+.work .meta span{flex:none;white-space:nowrap;font-weight:700}
 .work small{color:var(--mut);font-size:14px}
 
 /* Materialien */
@@ -391,7 +391,8 @@ const WORKS = [
   {id:"03_frozen_moments",   t:"Frozen Moments",   w:1016,h:1418, s:[[23,30],[28,36],[46,61],[76,102]], rb:"https://www.redbubble.com/de/shop/ap/187006589", p:P5, d:"Eisblau, Grau und tiefes Nachtblau im Hochformat – kühl, still und voller feiner Strukturen."},
   {id:"04_light_and_motion", t:"Light and Motion", w:2000,h:1427, rb:"", p:P5, d:"Leuchtendes Orange auf hellem Grund, schwungvolle Kreise und kobaltblaue Akzente. Licht in Bewegung."},
   {id:"05_chromatic_storm",  t:"Chromatic Storm",  w:2000,h:1521, s:[[25,20],[36,28],[51,41],[76,61]], rb:"https://www.redbubble.com/de/shop/ap/187006816", p:P5, d:"Ein Sturm aus Gelb, Rosa und Türkis – dicht, schillernd und mit jedem Blick neu zu entdecken."},
-  {id:"06_crimson_rhythm",   t:"Crimson Rhythm",   w:1329,h:2000, s:[[23,30],[30,41],[46,61],[61,91]], rb:"https://www.redbubble.com/de/shop/ap/187315367", p:P5, d:"Rote und gelbe Farbspritzer laufen im Hochformat über warmes Rosé und Orange. Rhythmus, den man fast hören kann."}
+  {id:"06_crimson_rhythm",   t:"Crimson Rhythm",   w:1329,h:2000, s:[[23,30],[30,41],[46,61],[61,91]], rb:"https://www.redbubble.com/de/shop/ap/187315367", p:P5, d:"Rote und gelbe Farbspritzer laufen im Hochformat über warmes Rosé und Orange. Rhythmus, den man fast hören kann."},
+  {id:"07_energie_der_veraenderung", t:"Energie der Veränderung", w:2048,h:1500, s:[[25,20],[36,28],[51,41],[102,76]], rb:"https://www.redbubble.com/de/shop/ap/187318807", p:P5, d:"Gelbe Schwünge jagen über warmes Ocker, dazwischen funken dunkelrote Spritzer. Wild, warm und immer in Bewegung."}
 ].filter(w => w.rb);
 const FORMATS = [
   {t:"Kunstdruck",           sw:"#f3efe6", d:"Schweres, mattes Kunstdruckpapier mit weißem Rand – leicht selbst zu rahmen."},
