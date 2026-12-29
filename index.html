@@ -188,6 +188,7 @@ dialog{border:1px solid var(--line)}
     <h1>Abstract Emotions</h1>
     <p>Acrylbilder von Peter Kaul aus Düren. Als Kunstdruck, Poster oder Leinwand für deine Wand.</p>
     <a class="btn" id="zurgalerie" href="galerie/" target="_blank" rel="noopener" style="margin-top:26px">3D-Galerie betreten</a>
+    <a class="btn" href="wand/" target="_blank" rel="noopener" style="margin-top:26px">An deiner Wand ansehen</a>
   </div>
   <ul class="reihe" id="reihe" aria-label="Alle Bilder der Serie"></ul>
 </div>
@@ -267,6 +268,7 @@ dialog{border:1px solid var(--line)}
       <div class="buy">
         <p class="mut" style="font-size:14px">Größen je nach Druckart leicht anders. Auswahl und Preise findest du bei Redbubble.</p>
         <a class="btn" id="buy" href="#" target="_blank" rel="noopener">Bei Redbubble bestellen</a>
+        <a id="eigene" href="wand/" target="_blank" rel="noopener" style="display:inline-block;padding:12px 0">An deiner eigenen Wand ansehen</a>
       </div>
     </div>
   </div>
@@ -354,6 +356,7 @@ function openWork(i, wand = false){
   $("#pdText").textContent = w.d;
   $("#pdProducts").innerHTML = w.p.map(x=>`<li>${x}</li>`).join("");
   $("#buy").href = w.rb;
+  $("#eigene").href = "wand/#" + w.id;
   $("#buy").setAttribute("aria-label", `${w.t} bei Redbubble bestellen (öffnet neuen Tab)`);
   $("#canvas").innerHTML = `<img src="${img(w,1600)}" alt="${w.t}" style="aspect-ratio:${w.w}/${w.h}">`;
   setRoom(false);
